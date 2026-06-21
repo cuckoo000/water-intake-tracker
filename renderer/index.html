@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Water Intake Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="left">
+    <!-- 左/右配置: 縦レイアウト -->
+    <div class="container-vertical">
+      <div class="buttons-vertical" id="buttons"></div>
+      <div class="info">
+        <span id="current">0</span>
+        <span class="separator">/</span>
+        <span id="goal">2000</span>
+        <span class="unit">mL</span>
+      </div>
+      <div class="water-bar-vertical">
+        <div class="water-fill" id="water-fill">
+          <div class="wave"></div>
+          <div class="wave wave2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下配置: 横レイアウト -->
+    <div class="container-horizontal">
+      <div class="buttons-horizontal" id="buttons-h"></div>
+      <div class="water-bar-horizontal">
+        <div class="water-fill-h" id="water-fill-h">
+          <div class="wave-h"></div>
+          <div class="wave-h wave-h2"></div>
+        </div>
+        <div class="info-h">
+          <span id="current-h">0</span>/<span id="goal-h">2000</span>mL
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

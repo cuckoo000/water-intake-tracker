@@ -1,0 +1,238 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===== 左/右 配置（縦レイアウト） ===== */
+.container-vertical {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+#app.left .container-vertical,
+#app.right .container-vertical {
+  display: flex;
+}
+
+#app.left .container-horizontal,
+#app.right .container-horizontal {
+  display: none;
+}
+
+.buttons-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 4px;
+  align-items: center;
+}
+
+.btn-water {
+  background: rgba(30, 136, 229, 0.85);
+  border: 1px solid rgba(100, 180, 255, 0.6);
+  color: white;
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.btn-water:hover {
+  background: rgba(25, 118, 210, 0.95);
+  transform: scale(1.05);
+}
+
+.btn-water:active {
+  transform: scale(0.95);
+  background: rgba(21, 101, 192, 1);
+}
+
+.info {
+  text-align: center;
+  padding: 4px 2px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(13, 71, 161, 0.7);
+  border-radius: 4px;
+  margin: 2px 4px;
+  backdrop-filter: blur(4px);
+}
+
+.info .separator {
+  opacity: 0.6;
+}
+
+.unit {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+/* 水バー（縦） */
+.water-bar-vertical {
+  flex: 1;
+  margin: 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(100, 180, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.water-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: linear-gradient(to top,
+    rgba(13, 71, 161, 0.9),
+    rgba(30, 136, 229, 0.8),
+    rgba(66, 165, 245, 0.7)
+  );
+  transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0 0 11px 11px;
+}
+
+/* 波アニメーション */
+.wave {
+  position: absolute;
+  top: -8px;
+  left: -10%;
+  width: 120%;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16'%3E%3Cpath d='M0 8 Q15 2 30 8 T60 8 T90 8 T120 8 V16 H0Z' fill='rgba(66,165,245,0.4)'/%3E%3C/svg%3E") repeat-x;
+  animation: wave-move 3s linear infinite;
+}
+
+.wave2 {
+  top: -4px;
+  animation: wave-move 4s linear infinite reverse;
+  opacity: 0.5;
+}
+
+@keyframes wave-move {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== 下配置（横レイアウト） ===== */
+.container-horizontal {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+#app.bottom .container-horizontal {
+  display: flex;
+}
+
+#app.bottom .container-vertical {
+  display: none;
+}
+
+.buttons-horizontal {
+  display: flex;
+  gap: 6px;
+  padding: 4px 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.water-bar-horizontal {
+  flex: 1;
+  margin: 0 4px 4px 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(100, 180, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.water-fill-h {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(to right,
+    rgba(13, 71, 161, 0.9),
+    rgba(30, 136, 229, 0.8),
+    rgba(66, 165, 245, 0.7)
+  );
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 11px 0 0 11px;
+}
+
+.wave-h {
+  position: absolute;
+  top: -10%;
+  right: -8px;
+  width: 16px;
+  height: 120%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 120'%3E%3Cpath d='M8 0 Q2 15 8 30 T8 60 T8 90 T8 120 H16 V0Z' fill='rgba(66,165,245,0.4)'/%3E%3C/svg%3E") repeat-y;
+  animation: wave-move-h 3s linear infinite;
+}
+
+.wave-h2 {
+  right: -4px;
+  animation: wave-move-h 4s linear infinite reverse;
+  opacity: 0.5;
+}
+
+@keyframes wave-move-h {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.info-h {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.water-fill.complete,
+.water-fill-h.complete {
+  background: linear-gradient(to top,
+    rgba(46, 125, 50, 0.9),
+    rgba(76, 175, 80, 0.8),
+    rgba(129, 199, 132, 0.7)
+  );
+}
+
+/* 普段は半透明、ホバーで全表示 */
+#app {
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+#app:hover {
+  opacity: 1;
+}
