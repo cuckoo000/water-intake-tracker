@@ -236,3 +236,26 @@ body {
 #app:hover {
   opacity: 1;
 }
+
+/* ペースライン（目標ペース表示） */
+.pace-line {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: bottom 60s linear;
+  z-index: 10;
+  border-radius: 1px;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.pace-line.on-track {
+  background: rgba(129, 199, 132, 0.9);
+  box-shadow: 0 0 6px rgba(76, 175, 80, 0.6);
+}
+
+.pace-line.behind {
+  background: rgba(239, 83, 80, 0.9);
+  box-shadow: 0 0 6px rgba(229, 57, 53, 0.6);
+}

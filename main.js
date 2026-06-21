@@ -8,7 +8,9 @@ const store = new Store({
       position: 'left',
       dailyGoal: 2000,
       presets: [200, 350, 500],
-      barThickness: 48
+      barThickness: 48,
+      startHour: 8,
+      endHour: 20
     },
     today: {
       date: new Date().toISOString().split('T')[0],

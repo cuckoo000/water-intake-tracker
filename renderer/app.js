@@ -37,6 +37,41 @@ function renderVertical(settings, today, percent) {
   const fill = document.getElementById('water-fill');
   fill.style.height = percent + '%';
   fill.classList.toggle('complete', percent >= 100);
+
+  // ペースライン
+  renderPaceLine(settings, percent);
+}
+
+function renderPaceLine(settings, currentPercent) {
+  const now = new Date();
+  const currentHour = now.getHours() + now.getMinutes() / 60;
+  const start = settings.startHour || 8;
+  const end = settings.endHour || 20;
+
+  let pacePercent = 0;
+  if (currentHour >= end) {
+    pacePercent = 100;
+  } else if (currentHour > start) {
+    pacePercent = ((currentHour - start) / (end - start)) * 100;
+  }
+
+  let paceLine = document.getElementById('pace-line');
+  if (!paceLine) {
+    paceLine = document.createElement('div');
+    paceLine.id = 'pace-line';
+    paceLine.className = 'pace-line';
+    document.querySelector('.water-bar-vertical').appendChild(paceLine);
+  }
+
+  paceLine.style.bottom = pacePercent + '%';
+  // 順調かどうかで色を変える
+  if (currentPercent >= pacePercent) {
+    paceLine.classList.remove('behind');
+    paceLine.classList.add('on-track');
+  } else {
+    paceLine.classList.remove('on-track');
+    paceLine.classList.add('behind');
+  }
 }
 
 function renderHorizontal(settings, today, percent) {
